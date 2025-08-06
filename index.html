@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>简易俄罗斯方块</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="main-container">
+    <!-- 左侧 -->
+    <div id="left-panel">
+      <div id="score-panel">分数：0</div>
+      <div>下一个方块</div>
+      <canvas id="next" width="80" height="80"></canvas>
+	   <div id="leaderboard">
+       <h3>排行榜</h3>
+       <div id="leaderboard-content"></div>
+     </div>
+   </div>
+  </div>
+
+    <!-- 游戏主区 -->
+    <div id="game-wrapper">
+      <canvas id="board" width="240" height="480"></canvas>
+      <div id="scoreboard">
+        <p>游戏结束！请输入你的名字：</p>
+        <input type="text" id="playerName" placeholder="你的名字" />
+        <button id="submitScore">提交</button>
+        <div id="highscores"></div>
+      </div>
+    </div>
+
+    <!-- 右侧控制与排行榜 -->
+    <div id="right-panel">
+      <div id="controls">
+        <p>操作方式：</p>
+        <ul>
+          <li><span class="key">↑</span> 旋转</li>
+          <li><span class="key">←</span> 左移</li>
+          <li><span class="key">→</span> 右移</li>
+          <li><span class="key">↓</span> 快速下落</li>
+          <li><span class="key">空格</span> 简单模式变换方块</li>
+        </ul>
+
+        <p>选择难度：</p>
+        <select id="difficulty">
+          <option value="800">简单</option>
+          <option value="500" selected>中等</option>
+          <option value="300">困难</option>
+        </select>
+
+        <label for="swapLimit">简单模式变换次数：</label>
+        <input id="swapLimit" type="number" min="1" max="99" value="3" />
+
+        <button id="startBtn">开始游戏</button>
+        <button id="pauseBtn">暂停/继续</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
